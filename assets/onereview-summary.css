@@ -244,6 +244,8 @@
 /* Icon visible by default, text hidden */
 .onereview-summary__powered-by-icon {
     display: block;
+    width: 24px;
+    height: 24px;
     transition: opacity 0.2s ease;
 }
 
