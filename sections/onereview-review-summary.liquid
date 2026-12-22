@@ -51,10 +51,13 @@
 
     endif
 
+    # The heading settings are merchant-authored and print raw on purpose (a
+    # store may use <br> or <em>). Only the product.title default, which other
+    # apps and staff can set, is escaped.
     if section.settings.heading != blank
         assign heading = section.settings.heading
     else
-        assign heading = product.title | append: ' Review Summary'
+        assign heading = product.title | escape | append: ' Review Summary'
     endif
 
     if section.settings.summary_heading != blank
@@ -81,7 +84,7 @@
     {% if summary != blank or pros != blank or cons != blank %}
         {% capture rating_summary %}
             <div class="onereview-summary__rating">
-              <p >{{ average_rating }}</p>
+              <p >{{ average_rating | escape }}</p>
             </div>
             <div class="onereview-summary__stars">
                 {% render 'onereview-stars', rating: average_rating_rounded %}
@@ -103,6 +106,12 @@
                 <div class="onereview-summary__mobile-summary">
                     {{ rating_summary }}
                 </div>
+                {% comment %}
+                    summary, pros and cons print raw ON PURPOSE: they are rich HTML (lists,
+                    bold). The app sanitizes them to a tag allowlist with no attributes before
+                    it writes the metafields. The section settings are the merchant's own and
+                    also print raw; everything else is escaped.
+                {% endcomment %}
                 {% if summary != blank %}
                     <div class="onereview-summary__summary">
                         <h3>{{ summary_heading }}</h3>

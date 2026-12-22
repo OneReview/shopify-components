@@ -40,9 +40,14 @@
 
 {% assign custom_text = custom_text | default: 'reviews' %}
 
+{% comment %}
+  The rating and count come from metafields other apps can write, so they are
+  escaped. The render parameters (custom text, tooltip location) are the
+  merchant's own and print raw on purpose.
+{% endcomment %}
 {% if product.metafields.review_summary.published.value == true or request.design_mode %}
     <div class="onereview-rating">
-        {{ average_rating }}
+        {{ average_rating | escape }}
         <span class="onereview-rating__stars">
             {% render 'onereview-stars', rating: average_rating_rounded %}
         </span>
