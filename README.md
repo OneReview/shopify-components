@@ -2,7 +2,7 @@
 
 Public repo for OneReview app block code, for custom implementations.
 
-<!-- upstream-sync: 73cee5a7d3000234f1b7786097189c25a9d2a679 -->
+<!-- upstream-sync: 353a367eb7be0fea5cdafa37aa6571aa1146021f -->
 
 ---
 
@@ -41,7 +41,7 @@ You do **not** need to enable the app block for these files to work — installi
 ## What's in here
 
 Synced from the OneReview app extension at commit
-`73cee5a7d3000234f1b7786097189c25a9d2a679`.
+`353a367eb7be0fea5cdafa37aa6571aa1146021f`.
 
 | File | Copy into your theme's | Notes |
 | --- | --- | --- |

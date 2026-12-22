@@ -29,11 +29,19 @@
   assets/onereview-general-stars.css.
 {%- endcomment -%}
 
+{% comment %}
+  Strings that other apps or staff can set (the count metafield, the class
+  parameter) get "<" as \u003c after | json, so a value holding "</script>" cannot
+  close this tag whether or not Shopify's json filter escapes it. "<" only ever
+  appears inside a JSON string here, where \u003c is the same character.
+  A capture, not a '\u003c' literal: engines differ on backslashes in literals.
+{% endcomment %}
+{%- capture json_lt -%}\u003c{%- endcapture -%}
 <script id="OneReviewData" type="application/json">
   {
     "all_reviewed_products": {{ all_reviewed_products | json }},
     "empty_products": {{ empty_products | json }},
-    "custom_class_to_insert_block": {{ custom_class_to_insert_block | default: 'price' | json }},
+    "custom_class_to_insert_block": {{ custom_class_to_insert_block | default: 'price' | json | replace: '<', json_lt }},
     "design_mode": {{ request.design_mode | json }},
     "page_type": {{ request.page_type | json }},
     "current_product_handle": {% if request.page_type == 'product' and product %}{{ product.handle | json }}{% else %}null{% endif %},
@@ -51,7 +59,7 @@
             endif
           -%}
           {%- unless forloop.first -%},{%- endunless -%}
-          {{ product.handle | json }}: {"rating": {{ rating }}, "count": {{ review_count | json }}}
+          {{ product.handle | json }}: {"rating": {{ rating }}, "count": {{ review_count | json | replace: '<', json_lt }}}
           {%- assign has_entries = true -%}
         {%- endfor -%}
       {%- endif -%}
@@ -68,7 +76,7 @@
               endif
             -%}
             {%- if has_entries -%},{%- endif -%}
-            {{ result.handle | json }}: {"rating": {{ rating }}, "count": {{ review_count | json }}}
+            {{ result.handle | json }}: {"rating": {{ rating }}, "count": {{ review_count | json | replace: '<', json_lt }}}
             {%- assign has_entries = true -%}
           {%- endif -%}
         {%- endfor -%}
